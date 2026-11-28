@@ -1,0 +1,178 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Segoe UI', system-ui,
+    sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI',
+    system-ui, sans-serif;
+  --font-script: 'Snell Roundhand', 'Apple Chancery', 'Segoe Script', 'Brush Script MT', cursive;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --cell: 32px;
+  --focus: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+
+  color-scheme: light;
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #f2f2f7;
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-strong: rgba(120, 120, 128, 0.2);
+  --label: #1c1c1e;
+  --label-2: #6c6c70;
+  --separator: #d1d1d6;
+  --grid-line: #e5e5ea;
+  --grid-edge: #8e8e93;
+  --accent: #0066cc;
+  --on-accent: #ffffff;
+  --check: #248a3d;
+  --check-bg: rgba(52, 199, 89, 0.16);
+  --question: #b25000;
+  --destructive: #d70015;
+  --on-destructive: #ffffff;
+  --heart: #c2185b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-2: #2c2c2e;
+  --fill: rgba(118, 118, 128, 0.24);
+  --fill-strong: rgba(118, 118, 128, 0.36);
+  --label: #f5f5f7;
+  --label-2: #aeaeb2;
+  --separator: #38383a;
+  --grid-line: #3a3a3c;
+  --grid-edge: #8e8e93;
+  --accent: #4ea1ff;
+  --on-accent: #001a33;
+  --check: #30d158;
+  --check-bg: rgba(48, 209, 88, 0.18);
+  --question: #ffb340;
+  --destructive: #ff6961;
+  --on-destructive: #2b0000;
+  --heart: #ff8fb8;
+  --shadow: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font: 17px/1.4 var(--font);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--label);
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--accent);
+  font-weight: 590;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--fill-strong);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn.prominent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn.prominent:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--label));
+}
+
+.btn.destructive {
+  color: var(--destructive);
+}
+
+.btn.destructive.prominent {
+  background: var(--destructive);
+  color: var(--on-destructive);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
